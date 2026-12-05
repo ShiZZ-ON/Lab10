@@ -1,4 +1,4 @@
-﻿//Rect rect = new Rect(100, 200);
+//Rect rect = new Rect(100, 200);
 //rect.Print();
 ////rect.width = 100;
 ////rect.height = 200;
@@ -98,30 +98,26 @@
 
 
 
-// варик 5 да базовый
-class Program
-{
-    static void Main(string[] args)
-    {
-        Console.Write("левая граница диапазона: ");
-        double left = double.Parse(Console.ReadLine());
+// варик 5 да, базовый
 
-        Console.Write("правая граница диапазона: ");
-        double right = double.Parse(Console.ReadLine());
+Console.Write("левая граница диапазона: ");
+double left = double.Parse(Console.ReadLine());
 
-        Range range = new Range(left, right);
-        Console.WriteLine(range.GetInfo());
+Console.Write("правая граница диапазона: ");
+double right = double.Parse(Console.ReadLine());
 
-        Console.Write("введите число x: ");
-        double x = double.Parse(Console.ReadLine());
+Range Cifra = new Range(left, right);
+Console.WriteLine(Cifra.GetInfo());
 
-        ExtendedRange extRange = new ExtendedRange(left, right, x);
-        Console.WriteLine(extRange.GetInfo());
-        Console.WriteLine(extRange.CheckBelonging());
+Console.Write("введи число x: ");
+double x = double.Parse(Console.ReadLine());
 
-        Console.ReadLine();
-    }
-}
+ExtendedRange razbros = new ExtendedRange(left, right, x);
+Console.WriteLine(razbros.GetInfo());
+Console.WriteLine(razbros.CheckBelonging());
+
+Console.ReadLine();
+
 
 class Range
 {
@@ -136,8 +132,8 @@ class Range
 
     private double CalculateSquareOfLength()
     {
-        double length = Math.Abs(RightBorder - LeftBorder);
-        return Math.Pow(length, 2);
+        double dlina = Math.Abs(RightBorder - LeftBorder);
+        return Math.Pow(dlina, 2);
     }
 
     public string GetInfo()
@@ -159,11 +155,12 @@ class ExtendedRange : Range
     {
         if (X >= LeftBorder && X <= RightBorder)
         {
-            return $"число {X} принадлежит диапазону";
+            return $" {X} принадлежит диапазону";
         }
+
         else
         {
-            return $"число {X} не принадлежит диапазону";
+            return $" {X} не принадлежмт диапазону";
         }
     }
 }
