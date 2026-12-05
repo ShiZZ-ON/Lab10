@@ -112,7 +112,7 @@ Console.WriteLine(Cifra.GetInfo());
 Console.Write("введи число x: ");
 double x = double.Parse(Console.ReadLine());
 
-ExtendedRange razbros = new ExtendedRange(left, right, x);
+diapaz razbros = new diapaz(left, right, x);
 Console.WriteLine(razbros.GetInfo());
 Console.WriteLine(razbros.CheckBelonging());
 
@@ -142,11 +142,11 @@ class Range
     }
 }
 
-class ExtendedRange : Range
+class diapaz : Range
 {
     public double X { get; set; }
 
-    public ExtendedRange(double _left, double _right, double _x) : base(_left, _right)
+    public diapaz(double _left, double _right, double _x) : base(_left, _right)
     {
         X = _x;
     }
